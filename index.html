@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 ECG Reader</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<div id="recordModal" class="modal">
+  <div class="modal-content">
+    <h3>Confirm Recording</h3>
+    <p>Do you want to start recording ECG data?</p>
+    <p>Recording will start as soon as you click Run button and will stop when pause</p>
+    <div class="modal-buttons">
+      <button id="confirmRecord" class="confirm">Start</button>
+      <button id="cancelRecord" class="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="cancelRecModal" class="modal">
+  <div class="modal-content">
+    <h3>Cancel Recording</h3>
+    <p>Do you want to cancel recording ECG data?</p>
+    <div class="modal-buttons">
+      <button id="confirmCancelRecord" class="confirm">Confirm</button>
+      <button id="cancelCancelRecord" class="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<body>
+  <div class="container">
+    <div class="header">Real-time Electrocardiogram Reader</div>
+    <div class="content">
+      <!-- Graph Area -->
+      <div class="graph-panel">
+        <div id="controls" style="justify-content: center; display: none;">
+          <label>
+            <input type="checkbox" id="toggleECG" checked> ECG
+          </label>
+          <label style="margin-left: 15px;">
+            <input type="checkbox" id="toggleBPM" checked> BPM
+          </label>
+        </div>
+        <canvas id="ecgChart"></canvas>
+        <button id="openSerialbtn" class="openSerial-btn">Open Serial Port</button>
+        <div style="display: flex; gap: 15px; justify-content: center;">
+          <button class="run-btn">Run / Pause</button>
+          <button class="clear-btn">Clear</button>
+        </div>
+      </div>
+      <!-- Buttons Side Panel -->
+      <div class="side-panel">
+        <div class="side-container">
+          <h2 style="margin: 0;">Heart rate</h2>
+          <h1 style="margin: 10%; text-align: center;"><span id="bpmValue">--</span> BPM</h1>
+          <h3 style="margin-top: 0;"><span id="bpmStatus">Live Mode</span></h3>
+          <div class="header">Settings</div>
+          <h3 style="margin: 0;">Buzzer</h3>
+          <label class="switch">
+            <input type="checkbox" id="buzzer">
+            <span class="slider"></span>
+          </label>
+          <button id="startRec" class="record-btn">Start Recording ECG</button>
+          <input type="file" id="fileInput" accept=".csv" style="display:none">
+          <button class="openfile-btn" onclick="preopenfile()">Open Recorded File (CSV)</button>
+          <!-- <h4>Output - GPIO 4</h4>
+          <label class="switch">
+            <input type="checkbox" id="led1" onchange="toggleCheckbox(this)">
+            <span class="slider"></span>
+          </label>
+          <h4>Output - GPIO 33</h4>
+          <label class="switch">
+            <input type="checkbox" id="led2" onchange="toggleCheckbox(this)">
+            <span class="slider"></span>
+          </label> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

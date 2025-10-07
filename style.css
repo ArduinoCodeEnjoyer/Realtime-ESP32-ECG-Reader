@@ -1,0 +1,213 @@
+.switch {position: relative; display: inline-block; width: 120px; height: 68px} 
+.switch input {display: none}
+.slider {position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 6px}
+.slider:before {position: absolute; content: ""; height: 52px; width: 52px; left: 8px; bottom: 8px; background-color: #fff; transition: .4s; border-radius: 3px}
+input:checked+.slider {background-color: #b30000}
+input:checked+.slider:before {transform: translateX(52px)}
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5faff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    background-image: linear-gradient(to bottom, rgba(0, 118, 182), rgba(139, 178, 199));
+    color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 17.5px;
+    margin: 0 auto;
+}
+
+.content {
+    display: flex;
+    align-items: flex-start;   /* make top-aligned */
+    gap: 20px;                 /* spacing between graph and panel */
+}
+
+.graph-panel {
+    flex: 3;
+    background: #f8fbff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.graph-panel canvas {
+    width: 100%;
+    height: 300px;
+}
+
+.side-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;      /* make it stretch full height */
+}
+
+.side-container {
+    flex: 1;                   /* take full height */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* content start from top */
+    gap: 10px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.run-btn {
+    align-self: center;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #0096c7;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.record-btn {
+    align-self: center;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ecaf53;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.openfile-btn {
+    align-self: center;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ecaf53;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.record-btn:hover{
+    background-color: #d48e25;
+}
+
+.openfile-btn:hover{
+    background-color: #d48e25;
+}
+
+.openSerial-btn {
+    align-self: center;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #da4747;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.openSerial-btn:hover {
+    background: #d60f0f;
+}
+
+.clear-btn {
+    align-self: center;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #21c700;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.run-btn:hover {
+    background: #0077b6;
+}
+
+.clear-btn:hover {
+    background: #b3b600;
+}
+
+.modal {
+    display: none; /* hidden by default */
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.confirm {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cancel {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
