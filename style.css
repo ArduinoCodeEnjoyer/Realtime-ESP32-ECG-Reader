@@ -38,8 +38,8 @@ body {
 
 .content {
     display: flex;
-    align-items: flex-start;   /* make top-aligned */
-    gap: 20px;                 /* spacing between graph and panel */
+    align-items: flex-start;
+    gap: 20px;
 }
 
 .graph-panel {
@@ -62,14 +62,14 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: stretch;      /* make it stretch full height */
+    align-items: stretch;
 }
 
 .side-container {
-    flex: 1;                   /* take full height */
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* content start from top */
+    justify-content: flex-start;
     gap: 10px;
     padding: 15px;
     background: #fff;
@@ -163,7 +163,7 @@ body {
 }
 
 .modal {
-    display: none; /* hidden by default */
+    display: none;
     position: fixed;
     z-index: 999;
     left: 0; top: 0;
