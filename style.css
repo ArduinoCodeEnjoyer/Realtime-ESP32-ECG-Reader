@@ -17,7 +17,7 @@ body {
 
 .header {
     text-align: center;
-    background-image: linear-gradient(to bottom, rgba(0, 118, 182), rgba(139, 178, 199));
+    background-image: linear-gradient(to bottom, #0076b6, #8bb2c7);
     color: #fff;
     padding: 15px;
     border-radius: 12px;
@@ -204,7 +204,34 @@ body {
     border: none;
     padding: 8px 20px;
     border-radius: 6px;
-    cursor: pointer;
+    cursor: pointer;    
+}
+
+.help-btn {
+  background: #d9eaff; /* soft pastel blue */
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #2f3b4c;
+  box-shadow: 3px 3px 8px rgba(120, 140, 160, 0.4),
+              -2px -2px 5px rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.help-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 10px rgba(120, 140, 160, 0.5),
+              -3px -3px 6px rgba(255, 255, 255, 0.9);
+}
+
+.help-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 2px 2px 4px rgba(120, 140, 160, 0.4),
+              inset -2px -2px 4px rgba(255, 255, 255, 0.9);
 }
 
 @keyframes fadeIn {
