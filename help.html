@@ -143,9 +143,8 @@
         <li>Make sure your ESP32 ECG module is powered and running the firmware.</li>
         <li>Click <b>“Connect Serial”</b> on the interface.</li>
         <li>Select the correct COM port for your ESP32 when prompted.</li>
-        <li>Once connected, the button will display <b>Connected to: [port name]</b>.</li>
+        <li>Once connected, the button will display <b>Connected Via: [port name]</b>.</li>
       </ol>
-      <div class="tip">✅ The system is now ready for live data streaming.</div>
     </section>
 
     <section>
@@ -164,20 +163,21 @@
       <h2>3. Live ECG Monitoring</h2>
       <ol>
         <li>Click <b>“Run”</b> to start receiving real-time ECG signals.</li>
-        <li>The live waveform appears in the chart (time on X-axis, ADC value on Y-axis).</li>
-        <li>The <b>Heart Rate (BPM)</b> display shows live readings.</li>
+        <li>The ECG waveform appears in the chart (time on X-axis, ADC value on Y-axis).</li>
+        <li><b>Heart Rate (BPM)</b> display live readings with status.</li>
+        <li><b>Buzzer</b> enables the built-in buzzer to sound with heartbeat.</li>
       </ol>
-      <div class="tip">💡 If the chart stops updating, check your serial connection or power.</div>
+      <div class="tip">💡 If the chart stops updating, check your serial connection or power, and refresh the page.</div>
     </section>
 
     <section>
       <h2>4. Recording ECG Data</h2>
       <ol>
-        <li>Click <b>“Start Recording Data”</b> while in live mode.</li>
+        <li>Click <b>“Start Recording Data”</b> while in live monitoring mode.</li>
         <li>The system logs ECG and BPM data into a CSV file.</li>
         <li>Click <b>“Pause”</b> or <b>“Cancel Recording”</b> to stop recording and save the file.</li>
       </ol>
-      <div class="tip">⚠️ If device disconnected while recording, the file will be saved automatically.</div>
+      <div class="tip">⚠️ If the device is disconnected while recording, the file will be saved automatically.</div>
     </section>
 
     <section>
@@ -187,11 +187,11 @@
         <li>The chart switches to <b>Preview Mode</b> showing stored ECG waveform.</li>
         <li>Timestamps appear on the X-axis and BPM data on a secondary line.</li>
       </ol>
-      <div class="tip">📈 Zoom and pan the chart to inspect ECG segments, Check boxes to Show / Hide ECG and BPM legend.</div>
+      <div class="tip">📈 Zoom and pan the chart to inspect ECG segments, check boxes to Show / Hide ECG and BPM legend.</div>
     </section>
 
     <section>
-      <h2>6. Clearing / Returning to Live Mode</h2>
+      <h2>6. Clearing / Returning to Live Monitoring Mode</h2>
       <ol>
         <li>Click <b>“Clear Chart”</b> to exit preview mode.</li>
         <li>The BPM trend line is removed automatically.</li>
@@ -202,9 +202,9 @@
     <section>
       <h2>7. Additional Notes</h2>
       <ul>
-        <li>If you see <b>“Please clear the chart first!”</b>, you're in preview mode.</li>
-        <li>Serial runs at <b>115200 baud</b> — ensure firmware matches.</li>
-        <li>If you run into a bug, Refresh the page.</li>
+        <li>If the page prompted <b>“Please clear the chart first!”</b>, you are in preview mode.</li>
+        <li>Serial runs at <b>115200 baud.</b> Please make sure your device's firmware matches.</li>
+        <li>If you find any errors, please refresh the page.</li>
       </ul>
     </section>
 
@@ -215,11 +215,12 @@
           <tr><th>Buttons</th><th>Function</th></tr>
         </thead>
         <tbody>
-          <tr><td><b>Open Serial Port</b></td><td>Opens connection to ESP32 Serial</td></tr>
+          <tr><td><b>Open Serial Port</b></td><td>Opens Serial connection to ESP32</td></tr>
           <tr><td><b>Run and Pause</b></td><td>Starts or stops ECG data plotting</td></tr>
+          <tr><td><b>Buzzer</b></td><td>Enable buzzer to sound with heartbeat</td></tr>
           <tr><td><b>Start / Stop Recording</b></td><td>Saves ECG + BPM data to a CSV file</td></tr>
           <tr><td><b>Open Recorded File (CSV)</b></td><td>Loads and displays saved ECG data</td></tr>
-          <tr><td><b>Clear Chart</b></td><td>Clear any plotted data on chart, Returns to live mode</td></tr>
+          <tr><td><b>Clear</b></td><td>Clear any plotted data on chart, Returns to live monitoring mode</td></tr>
           <tr><td><b>Help (?)</b></td><td>Opens this page</td></tr>
         </tbody>
       </table>

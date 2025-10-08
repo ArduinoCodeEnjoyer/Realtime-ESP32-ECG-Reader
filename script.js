@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".run-btn").addEventListener("click", () => {
     if (previewMode) {
-      alert("Please clear the chart first before running live mode!");
+      alert("Please clear the chart first before running live monitoring mode!");
       return;
     }
 
@@ -522,7 +522,7 @@ function backToLiveMode() {
   controlsDiv.style.display = 'none';
 
   document.getElementById("bpmValue").innerText = "--";
-  document.getElementById("bpmStatus").innerText = "Live Mode";
+  document.getElementById("bpmStatus").innerText = "Live Monitoring Mode";
 
   window.ecgChart.update();
 
