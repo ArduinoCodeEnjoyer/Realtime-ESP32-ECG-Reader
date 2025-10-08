@@ -115,24 +115,19 @@
 
   .fit-image {
     display: block;
-    width: 100%;          /* Make it fill the section width */
-    max-width: 600px;     /* Limit the max width on large screens */
-    height: auto;         /* Keep aspect ratio */
-    margin: 15px auto;    /* Center it horizontally */
-    border-radius: 10px;  /* Smooth rounded corners */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Soft 3D shadow */
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   }
 
 
   </style>
 </head>
 
-<body>  
-  <!-- <header>
-    <h1>How to Use the ESP32 ECG Monitor</h1>
-    <button class="back-btn" onclick="window.location.href='index.html'">←</button>
-  </header> -->
-
+<body>
   <main>
     <section>
       <div class="header">How to Use ESP32 ECG Monitor</div>
@@ -150,12 +145,20 @@
     <section>
       <h2>2. Electrode Attachment</h2>
       <ul>
+        <li>Ensure the skin is clean and dry before attaching electrodes.</li>
         <li>The standard placement of leads for a 3-lead ECG is shown below:</li>
         <img src="3-lead-ecg-placement.jpg" class="fit-image" alt="3-lead ECG placement">
       </ul>
       <div style="display: flex; justify-content: center;">
         <a href="https://docs.openbci.com/GettingStarted/Biosensing-Setups/ECGSetup/" target="_blank">View source</a>
       </div>
+      <h3>Positioning</h3>
+        <ul>
+          <li>Sit or lie down in a comfortable, relaxed position.</li>
+          <li>Keep both arms still and resting at your sides.</li>
+          <li>Avoid movement or speaking during measurement to reduce interference noise.</li>
+          <li>Ensure that the electrode wires are not tangled or pulling.</li>
+        </ul>
       <div class="tip">✅ The system is now ready for live data streaming.</div>
     </section>
 
